@@ -295,7 +295,16 @@
             </div>
           </div>
 
+          <div class="total-bar">
+            <span>반환형 보증금</span>
+            <div><strong id="modal-deposit">${formatKRW(SITE_CONFIG.depositPerUnit)}</strong><span class="modal-daily-sub">정상 반납·검수 후 24시간 이내 반환</span></div>
+          </div>
+          <div class="total-bar">
+            <span>예상 최초 결제금액</span>
+            <div><strong id="modal-payment">${formatKRW(product.prices["3d"] + SITE_CONFIG.depositPerUnit)}</strong><span class="modal-daily-sub">배송비 및 해당 세금 별도</span></div>
+          </div>
           <p class="modal-note">${product.note}</p>
+          <p class="modal-note">신분증을 통한 본인 확인 및 대여계약서 작성 필수. 신분증 사본·주민등록번호는 수집하지 않습니다. <a href="contract.html" target="_blank" rel="noopener">대여계약서 양식 보기</a></p>
 
           <div class="modal-actions">
             <a href="tel:${SITE_CONFIG.phoneRaw}" class="btn btn--solid">
@@ -328,9 +337,12 @@
       const dailyRate = calcDailyRate(product.prices[selectedPlan], planObj.days);
       qtyVal.textContent = quantity;
       totalEl.textContent = formatKRW(total);
+      const deposit = SITE_CONFIG.depositPerUnit * quantity;
+      document.getElementById("modal-deposit").textContent = formatKRW(deposit);
+      document.getElementById("modal-payment").textContent = formatKRW(total + deposit);
       dailyRateEl.textContent = `1대 1일 약 ${formatKRW(dailyRate)}`;
 
-      const message = `[${SITE_CONFIG.brandName} 대여 문의]\n모델: ${product.name}\n기간: ${planObj.label}\n수량: ${quantity}대\n수령: ${delivery}\n예상 금액: ${formatKRW(total)}\n희망 일정: `;
+      const message = `[${SITE_CONFIG.brandName} 대여 문의]\n모델: ${product.name}\n기간: ${planObj.label}\n수량: ${quantity}대\n수령: ${delivery}\n대여료: ${formatKRW(total)}\n반환형 보증금: ${formatKRW(deposit)}\n예상 최초 결제금액: ${formatKRW(total + deposit)} (배송비 및 해당 세금 별도)\n희망 일정: `;
       const encoded = encodeURIComponent(message);
       smsBtn.setAttribute("href", `sms:${SITE_CONFIG.phoneRaw}?body=${encoded}`);
       emailBtn.setAttribute(
